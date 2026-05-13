@@ -14,11 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 @Component
 public class AuthInterceptor implements HandlerInterceptor {
 
-    private final UserController userController;
 
-    AuthInterceptor(UserController userController) {
-        this.userController = userController;
-    }
 	
 	// Interceptor : 페이지가 이동될때 Controller 앞에서 가로채기하는 클래스
 	// 1.preHandle 전처리(로그인 체크)	
@@ -49,6 +45,7 @@ public class AuthInterceptor implements HandlerInterceptor {
 		// 사용자 로그인정보를 세션 메모리에 user 저장
 		Object       login    = session.getAttribute("login");
 		System.out.println( login );
+		
 		session.setAttribute("loc",loc);
 		
 		if( login == null  )  {

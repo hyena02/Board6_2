@@ -48,6 +48,7 @@
 </style>
 <body> 
   <main>
+  <%@include file="/WEB-INF/include/menus.jsp" %>  
     <h2>메뉴 수정</h2>
     <form  action="/Menus/Update" method="get">
      <table>

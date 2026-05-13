@@ -34,7 +34,7 @@ public class BoardController {
 		log.info("menuList:" + menuList);
 				
 		// 게시물 목록 조회 - list.jsp (menu_id=MENU01)
-		List<BoardDto>  boardList  =  boardMapper.getBoardList( menuDto );		
+		List<BoardDto>  boardList  =  boardMapper.getBoardList( menuDto);		
 		log.error("boardList:" + boardList);
 		
 		// 넘어온 menu_id
@@ -147,7 +147,7 @@ public class BoardController {
 		BoardDto       board      =  boardMapper.getBoard( boardDto ); 
 				
 		// 수정할 정보를 입력받는 페이지로 이동 : update.jsp
-		String         menu_id    =  boardDto.getMenu_id();
+		String         menu_id    =  board.getMenu_id();
 		String         menu_name  =  menuMapper.getMenuName( menu_id );
 		ModelAndView   mv         =  new  ModelAndView();
 		mv.setViewName("board/update");

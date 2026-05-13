@@ -59,12 +59,16 @@
       <tr>        
         <td><span class="red">*</span>제목</td>
         <td colspan="3">
-          <input type="text"     name="title"  value="${ board.title }"  />
+          <input type="text" name="title"  value="${ board.title }"  />
         </td>
       </tr>     
       <tr>
         <td>내용</td>
-        <td  colspan="3"><textarea name="content">${ board.content }</textarea></td>        
+        <td  colspan="3">
+          <textarea name="content">
+            ${ board.content }
+          </textarea>
+        </td>        
       </tr>   
       <tr>
         <td colspan="4">
@@ -79,14 +83,10 @@
   
   </main>
   
-  <!-- Javascript 코딩 : client validation -->
   <script>
   
   </script>
-  
-  
-  
-  
+  <!-- Javascript 코딩 : client validation -->
 </body>
 </html>    
 

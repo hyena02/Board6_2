@@ -41,7 +41,7 @@ public class UserController {
 
 		ModelAndView  mv  =  new ModelAndView();
 		mv.setViewName("users/write");
-		mv.addObject("msg", "태훈이");
+		mv.addObject("msg", "");
 		
 		return  mv;
 
@@ -189,7 +189,8 @@ public class UserController {
 		
 	// 로그인 /Users/Login , userid=, passwd=
 	@RequestMapping("/Login")
-	public  String   login( UserDto userDto, 
+	public  String   login( 
+			UserDto userDto, 
 			HttpServletRequest request ) {
 		
 		UserDto      user     =  userMapper.getUser( userDto );
@@ -197,8 +198,16 @@ public class UserController {
 		HttpSession  session  =  request.getSession();
 		session.setAttribute("login", user);
 		
-		String       loc 	  = session.getAttribute("loc") + "";
-		return  "redirect:" + loc;
+		String loc = "";
+		// http://localhost:8080 즉 "/" 주소가 이전주소일때는 session.getAttribute("loc") -> null 이다
+		if(session.getAttribute("loc") == null )
+			loc = "redirect:/";
+		else
+			loc = "redirect:" + session.getAttribute("loc").toString();
+		
+		
+		System.out.println("loc:" + loc);
+		return loc;
 		
 	}
 	

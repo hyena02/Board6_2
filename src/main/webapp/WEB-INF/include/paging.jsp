@@ -26,13 +26,16 @@
 				</td>
 			</c:if>
 <!--  -->			
-			<c:forEach var="pagenum" begin="1" end="10" step="1">
-				<td>
-				<a href="/BoardPaging/List?menu_id=${menu_id}&nowpage=${pagenum}">
-					${ pagenum }
-				</a>					
-				</td>
-			</c:forEach>
+			<c:forEach var="pagenum" begin="${startnum}" end="${endnum}" step="1">
+       <c:if test="${ pagenum le totalpagecount }"> 
+        <td>
+          <a href="/BoardPaging/List?menu_id=${menu_id}&nowpage=${pagenum}&searchType=${searchType}&keyword=${keyword}"  
+            class="${pagenum eq nowpage ? 'active' : ''}" >
+          	${ pagenum }
+          </a>
+        </td>        
+       </c:if>
+      </c:forEach>
 			
 <!-- 다음/마지막 버튼 -->
 			<c:if test="${endnum lt totalpagecount}">

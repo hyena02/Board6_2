@@ -41,9 +41,10 @@
   <main>
     <%@include file="/WEB-INF/include/menuspaging.jsp" %>  
   
-    <h2>${ menu_name } 새 글 쓰기</h2>
+    <h2 class="h2"><b id="mname">${ menu_name }</b> 새 글 쓰기</h2>
     <form  action="/BoardPaging/Write" method="post">
      <input type="hidden" name="menu_id" value="${ menu_id }" />
+     <input type="hidden" name="nowpage" value="${ nowpage }" />
      <table id="table1">
       <tr>
         <td><span class="red">*</span>제목</td>
@@ -70,6 +71,14 @@
      </table>    
     </form>
   </main>
+  <script>
+	  const  mnameEl    =  document.querySelector('#mname');
+	  let    menunameEl =  document.querySelector('.menu .active')
+	  mnameEl.innerHTML =  menunameEl.innerHTML;
+	  
+	  // Javascript 코딩 : client validation
+	  
+	</script>
 </body>
 </html>    
 

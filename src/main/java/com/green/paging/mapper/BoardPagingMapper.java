@@ -17,10 +17,15 @@ public interface BoardPagingMapper {
 			String menu_id, String searchType, String keyword,
 			int offset, int numOfRows);
 
-	static BoardDto getBoard(BoardDto boardDto) {
+	BoardDto getBoard(BoardDto boardDto);
 
-		return null;
-	}
+	void incHit(BoardDto boardDto);
+
+	void insertBoard(BoardDto boardDto);
+
+	void deleteBoard(BoardDto boardDto);
+
+	void updateBoard(BoardDto boardDto);
 
 
 
